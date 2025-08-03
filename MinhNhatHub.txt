@@ -1,0 +1,286 @@
+--[[
+    MINHNHAT HUB - MENU NỔI GIẢM LAG CHO THE STRONGEST BATTLEGROUNDS
+    CS KEY: MINHNHAT PREMIUM
+    Tác giả: MinhNhat123482
+    Chạy trên Delta Executor hoặc LocalScript (Roblox Studio)
+--]]
+
+-- KIỂM TRA KEY
+local csKey = "MINHNHAT PREMIUM"
+local inputKey = csKey -- Bạn có thể thay đổi thành input box nếu muốn nhập tay
+
+if inputKey ~= csKey then
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "MINHNHAT HUB",
+        Text = "Sai key! Liên hệ MinhNhat để mua key.",
+        Duration = 6
+    })
+    return
+end
+
+-- TẠO MENU NỔI
+local player = game.Players.LocalPlayer
+local playergui = player:WaitForChild("PlayerGui")
+
+local sg = Instance.new("ScreenGui")
+sg.Name = "MINHNHAT_HUB"
+sg.Parent = playergui
+sg.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 330, 0, 340)
+frame.Position = UDim2.new(0, 40, 0, 100)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+frame.BackgroundTransparency = 0.15
+frame.Active = true
+frame.Draggable = true
+frame.Parent = sg
+
+local title = Instance.new("TextLabel")
+title.Text = "MINHNHAT HUB"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 27
+title.TextColor3 = Color3.fromRGB(255, 221, 92)
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, 0, 0, 45)
+title.Parent = frame
+
+local version = Instance.new("TextLabel")
+version.Text = "CS KEY: MINHNHAT PREMIUM"
+version.Font = Enum.Font.Gotham
+version.TextSize = 14
+version.TextColor3 = Color3.fromRGB(200, 200, 200)
+version.BackgroundTransparency = 1
+version.Position = UDim2.new(0, 0, 0, 42)
+version.Size = UDim2.new(1, 0, 0, 20)
+version.Parent = frame
+
+local close = Instance.new("TextButton")
+close.Text = "Ẩn/Bật Menu"
+close.Font = Enum.Font.GothamBold
+close.TextSize = 16
+close.Size = UDim2.new(0, 110, 0, 32)
+close.Position = UDim2.new(1, -115, 0, 7)
+close.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+close.TextColor3 = Color3.new(1,1,1)
+close.Parent = frame
+close.MouseButton1Click:Connect(function()
+    sg.Enabled = not sg.Enabled
+end)
+
+-- Tạo các nút chức năng
+local function createButton(text, posY, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -30, 0, 37)
+    btn.Position = UDim2.new(0, 15, 0, posY)
+    btn.Text = text
+    btn.Font = Enum.Font.GothamSemibold
+    btn.TextSize = 20
+    btn.BackgroundColor3 = Color3.fromRGB(55, 170, 255)
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.AutoButtonColor = true
+    btn.Parent = frame
+    btn.MouseButton1Click:Connect(callback)
+    return btn
+end
+
+-- Chức năng: Giảm lag toàn diện
+createButton("BẬT GIẢM LAG TOÀN DIỆN", 70, function()
+    -- Xóa Lighting không cần thiết
+    for _, v in pairs(game.Lighting:GetChildren()) do pcall(function() v:Destroy() end) end
+    -- Giảm chất lượng đồ họa
+    game.Lighting.GlobalShadows = false
+    game.Lighting.FogEnd = 1e6
+    game.Lighting.Brightness = 1
+    -- Xóa particle, decal
+    for _, v in pairs(game:GetDescendants()) do
+        if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Explosion") then pcall(function() v:Destroy() end)
+        elseif v:IsA("Decal") then v.Transparency = 1 end
+    end
+    -- Tắt hiệu ứng nước
+    game.Workspace.Terrain.WaterWaveSize = 0
+    game.Workspace.Terrain.WaterWaveSpeed = 0
+    game.Workspace.Terrain.WaterReflectance = 0
+    game.Workspace.Terrain.WaterTransparency = 1
+    -- Tắt âm nền
+    for _, s in pairs(game:GetService("SoundService"):GetChildren()) do
+        if s:IsA("Sound") then s.Volume = 0 end
+    end
+    -- Tắt hiệu ứng ánh sáng đặc biệt
+    for _, v in pairs(game.Lighting:GetChildren()) do
+        if v:IsA("BloomEffect") or v:IsA("BlurEffect") or v:IsA("SunRaysEffect") then
+            v.Enabled = false
+        end
+    end
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "MINHNHAT HUB",
+        Text = "Đã bật giảm lag toàn diện!",
+        Duration = 4
+    })
+end)
+
+-- Chức năng: Tối ưu liên tục (10s)
+createButton("TỐI ƯU LIÊN TỤC (10s)", 120, function()
+    local function removeEffects()
+        for _,v in ipairs(game:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Sparkles") then
+                v.Enabled = false
+            end
+        end
+    end
+    local function lowerGraphics()
+        if settings().RenderingQualityLevel then
+            settings().RenderingQualityLevel = Enum.QualityLevel.Level01
+        end
+        if settings().RenderingFrameRate then
+            settings().RenderingFrameRate = 30
+        end
+    end
+    local function removeTextures()
+        for _,v in ipairs(game:GetDescendants()) do
+            if v:IsA("Texture") or v:IsA("Decal") then
+                v.Transparency = 1
+            end
+        end
+    end
+    local function optimize()
+        removeEffects()
+        lowerGraphics()
+        removeTextures()
+        for _,v in ipairs(game:GetDescendants()) do
+            if v:IsA("Sound") then
+                v.Volume = 1.0
+            end
+        end
+    end
+    spawn(function()
+        while true do
+            pcall(optimize)
+            wait(10)
+        end
+    end)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "MINHNHAT HUB",
+        Text = "Đang tối ưu liên tục mỗi 10 giây!",
+        Duration = 4
+    })
+end)
+
+-- Chức năng: Giảm hiệu ứng chiêu thức mạnh
+createButton("TẮT HIỆU ỨNG CHIÊU THỨC", 170, function()
+    local EffectNames = {"Explosion", "PunchEffect", "SlashEffect", "EnergyBall", "WindEffect", "Shockwave"}
+    local function ReduceEffectsInModel(model)
+        for _, descendant in ipairs(model:GetDescendants()) do
+            if descendant:IsA("ParticleEmitter") or descendant:IsA("Trail") or descendant:IsA("Beam") then
+                descendant.Enabled = false
+            elseif descendant:IsA("PointLight") or descendant:IsA("SpotLight") or descendant:IsA("SurfaceLight") then
+                descendant.Enabled = false
+            elseif descendant:IsA("Sound") then
+                descendant.Volume = 0.1
+            end
+        end
+    end
+    game.Workspace.ChildAdded:Connect(function(child)
+        for _, name in ipairs(EffectNames) do
+            if string.find(child.Name, name) then
+                ReduceEffectsInModel(child)
+            end
+        end
+    end)
+    for _, obj in ipairs(game.Workspace:GetChildren()) do
+        for _, name in ipairs(EffectNames) do
+            if string.find(obj.Name, name) then
+                ReduceEffectsInModel(obj)
+            end
+        end
+    end
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "MINHNHAT HUB",
+        Text = "Đã tắt hiệu ứng chiêu thức mạnh!",
+        Duration = 4
+    })
+end)
+
+-- Chức năng: Giảm hiệu ứng cây, đá đất
+createButton("GIẢM HIỆU ỨNG CÂY & ĐÁ ĐẤT", 220, function()
+    -- Cây
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("ParticleEmitter") or v:IsA("Beam") or v:IsA("Trail") then
+            if v.Parent and v.Parent.Name:lower():find("tree") then v.Enabled = false end
+        elseif v:IsA("Decal") or v:IsA("Texture") then
+            if v.Parent and v.Parent.Name:lower():find("tree") then v.Transparency = 1 end
+        elseif v:IsA("BasePart") then
+            if v.Name:lower():find("tree") then v.Transparency = 0.7 end
+        end
+    end
+    -- Đá đất, bụi
+    spawn(function()
+        while true do
+            for _, v in pairs(workspace:GetDescendants()) do
+                if v:IsA("ParticleEmitter") or v:IsA("Beam") or v:IsA("Trail") then
+                    if v.Parent and (v.Parent.Name:lower():find("rock") or v.Parent.Name:lower():find("stone")) then
+                        v.Enabled = false
+                    end
+                elseif v:IsA("MeshPart") or v:IsA("Part") then
+                    if v.Name:lower():find("rock") or v.Name:lower():find("stone") then
+                        v.Transparency = 1
+                        if v:FindFirstChildOfClass("ParticleEmitter") then
+                            v:FindFirstChildOfClass("ParticleEmitter").Enabled = false
+                        end
+                    end
+                end
+            end
+            wait(0.5)
+        end
+    end)
+    -- Đá đất/dust
+    local function disableRockEffects(parent)
+        for _, v in pairs(parent:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Smoke") or v:IsA("Fire") then
+                local n = v.Name:lower()
+                if n:find("rock") or n:find("ground") or n:find("debris") or n:find("dust") or n:find("earth") or n:find("dirt") then
+                    v.Enabled = false
+                    if v:IsA("ParticleEmitter") then
+                        v.Rate = 0
+                        v.Lifetime = NumberRange.new(0)
+                    end
+                end
+            end
+        end
+    end
+    disableRockEffects(workspace)
+    workspace.DescendantAdded:Connect(function(obj)
+        if obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") then
+            local n = obj.Name:lower()
+            if n:find("rock") or n:find("ground") or n:find("debris") or n:find("dust") or n:find("earth") or n:find("dirt") then
+                obj.Enabled = false
+                if obj:IsA("ParticleEmitter") then
+                    obj.Rate = 0
+                    obj.Lifetime = NumberRange.new(0)
+                end
+            end
+        end
+    end)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "MINHNHAT HUB",
+        Text = "Đã giảm hiệu ứng cây và đá đất!",
+        Duration = 4
+    })
+end)
+
+-- Chức năng: Ẩn menu bằng phím [RightShift]
+local UIS = game:GetService("UserInputService")
+UIS.InputBegan:Connect(function(input, gpe)
+    if not gpe and input.KeyCode == Enum.KeyCode.RightShift then
+        sg.Enabled = not sg.Enabled
+    end
+end)
+
+-- Giao diện hoàn chỉnh!
+game.StarterGui:SetCore("SendNotification", {
+    Title = "MINHNHAT HUB",
+    Text = "Đã kích hoạt! [RightShift] để ẩn/bật menu.",
+    Duration = 6
+})
+
+-- END SCRIPT
